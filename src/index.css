@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle grid background for dark cover & closing slides */
+.slide-dark-mesh {
+  background-color: #0D1826;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(125, 211, 252, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 52% 85%, rgba(52, 211, 153, 0.09) 0%, transparent 40%),
+    linear-gradient(145deg, #0B1522 0%, #112233 52%, #131F30 100%);
+}
+
+.slide-dot-pattern {
+  background-image: radial-gradient(rgba(203, 213, 225, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-slide {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .print-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
